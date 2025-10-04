@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Play Music</title>
+</head>
+<body style="margin:0;padding:0;overflow:hidden;">
+  <audio id="welcomeAudio" preload="auto" playsinline>
+    <source src="https://drive.google.com/uc?export=download&id=1SppKIMDIXLJLCjABRJ6s2uofa4J_hQ2U" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const audio = document.getElementById('welcomeAudio');
+
+    window.addEventListener('load', () => {
+      // চেষ্টা করবে autoplay চালাতে
+      audio.play().catch(() => {
+        // autoplay ব্লক হলে, ইউজারের প্রথম টাচ বা কী প্রেসে চালাবে
+        const start = () => {
+          audio.play().catch(()=>{});
+          window.removeEventListener('pointerdown', start);
+          window.removeEventListener('keydown', start);
+        };
+        window.addEventListener('pointerdown', start);
+        window.addEventListener('keydown', start);
+      });
+    });
+
+    // একবার বাজে — এরপর থামে
+    audio.onended = () => {
+      audio.pause();
+      audio.currentTime = 0;
+    };
+  </script>
+</body>
+</html>
